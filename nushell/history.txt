@@ -1,0 +1,27 @@
+install_windows.ps1
+cd Projects\Dotfiles\Whargal\
+nvim
+restart
+start
+source $nu.config-path
+cd Projects\Dotfiles\Muream\
+nvim
+source $nu.config-path
+cd Projects\Dotfiles\Whargal\
+nvim
+source $nu.config-path
+nvim install_windows.ps1
+nvim
+install_windows.ps1
+nvim install_windows.ps1
+install_windows.ps1
+nvim install_windows.ps1
+install_windows.ps1
+source $nu.config-path
+starship --version
+startship --version
+starship --version
+cd Projects\EMN\DataHubServices\
+cd ../../
+cd Dotfiles\Whargal\
+git status

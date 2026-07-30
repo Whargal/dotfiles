@@ -21,6 +21,7 @@ $Apps = @(
     "Neovim.Neovim"
     "Git.Git"
     "Nushell.Nushell"
+    "Starship.Starship"
     "BurntSushi.ripgrep.MSVC"
     "cURL.cURL" 
     "tree-sitter.tree-sitter-cli"
@@ -47,10 +48,12 @@ function Read-HostWithDefault($prompt, $default) {
  
 $DotfilesRepoUrl = Read-HostWithDefault "Dotfiles repo URL" $DefaultDotfilesRepoUrl
 $DotfilesDir     = Read-HostWithDefault "Dotfiles local path" $DefaultDotfilesDir
+$SkipPackagesInstall     = Read-HostWithDefault "Skip packages install" "n"
  
 $NvimConfigSource = Join-Path $DotfilesDir "nvim"
 $NvimConfigTarget  = Join-Path $env:LOCALAPPDATA "nvim"
- 
+$NushellConfigSource = Join-Path $DotfilesDir "nushell"
+$NushellConfigTarget = Join-Path $env:APPDATA "nushell"
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -89,16 +92,18 @@ if (-not (Test-IsAdmin) -and -not (Test-DevModeEnabled)) {
 # 1. Install apps via winget
 # ---------------------------------------------------------------------------
 
-Write-Step "Installing apps via winget"
+if ($SkipPackagesInstall -ne "y") {
+  Write-Step "Installing apps via winget"
 
-if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
-    Write-Host "winget not found. Install 'App Installer' from the Microsoft Store, then re-run." -ForegroundColor Red
-    exit 1
-}
-
-foreach ($app in $Apps) {
-    Write-Host "Installing $app..."
-    winget install --id $app --silent --accept-package-agreements --accept-source-agreements -e
+  if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+      Write-Host "winget not found. Install 'App Installer' from the Microsoft Store, then re-run." -ForegroundColor Red
+      exit 1
+  }
+  
+  foreach ($app in $Apps) {
+      Write-Host "Installing $app..."
+      winget install --id $app --silent --accept-package-agreements --accept-source-agreements -e
+  }
 }
 
 # ---------------------------------------------------------------------------
@@ -147,5 +152,36 @@ if (Test-Path $NvimConfigTarget) {
 
 New-Item -ItemType SymbolicLink -Path $NvimConfigTarget -Target $NvimConfigSource | Out-Null
 Write-Host "Linked $NvimConfigTarget -> $NvimConfigSource" -ForegroundColor Green
+
+Write-Step "Done!"
+
+
+# ---------------------------------------------------------------------------
+# 3. Symlink nushell config
+# ---------------------------------------------------------------------------
+
+Write-Step "Linking Neovim config"
+
+if (-not (Test-Path $NushellConfigSource)) {
+    Write-Host "Source not found: $NushellConfigSource" -ForegroundColor Red
+    Write-Host "Check that your dotfiles repo has an 'nushell' folder." -ForegroundColor Red
+    exit 1
+}
+
+if (Test-Path $NushellConfigTarget) {
+    $existing = Get-Item $NushellConfigTarget -Force
+    if ($existing.LinkType -eq "SymbolicLink") {
+        Write-Host "Existing symlink found, removing it..."
+        Remove-Item $NushellConfigTarget -Force
+    } else {
+        Write-Host "A real (non-symlink) folder/file already exists at $NushellConfigTarget" -ForegroundColor Yellow
+        $backup = "$NushellConfigTarget.bak"
+        Write-Host "Backing it up to $backup"
+        Move-Item $NushellConfigTarget $backup -Force
+    }
+}
+
+New-Item -ItemType SymbolicLink -Path $NushellConfigTarget -Target $NushellConfigSource | Out-Null
+Write-Host "Linked $NushellConfigTarget -> $NushellConfigSource" -ForegroundColor Green
 
 Write-Step "Done!"
