@@ -28,5 +28,20 @@ require("mason-lspconfig").setup({
 })
 require("lazydev").setup()
 
+-- Auto format on save if lsp client exist on buffer
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client:supports_method("textDocument/formatting") then
+      vim.api.nvim_create_autocmd("BufWritePre", {
+        buffer = args.buf,
+        callback = function()
+          vim.lsp.buf.format({ bufnr = args.buf, id = client.id })
+        end,
+      })
+    end
+  end,
+})
+
 -- All the highlighting is handled with tree sitter
 vim.lsp.document_color.enable(false)

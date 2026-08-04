@@ -1,15 +1,15 @@
 ---- Gutter
-vim.opt.number = true -- Show line number in a column
+vim.opt.number = true         -- Show line number in a column
 vim.opt.relativenumber = true -- Show relative line numbers
 
 
 ---- Tabs and Spaces
-vim.opt.tabstop = 2           -- Set 2 spaces per tab.
-vim.opt.softtabstop = 2       -- Set 2 spaces per tab.
-vim.opt.shiftwidth = 2        -- Set 2 spaces per tab.
-vim.opt.smarttab = true       -- Use tab spaces when inserting or deleting white spaces.
-vim.opt.expandtab = true      -- Use spaces instead of tabs.
-vim.opt.shiftround = true     -- Rounds white spaces to `shiftwidth` when using < and >.
+vim.opt.tabstop = 2       -- Set 2 spaces per tab.
+vim.opt.softtabstop = 2   -- Set 2 spaces per tab.
+vim.opt.shiftwidth = 2    -- Set 2 spaces per tab.
+vim.opt.smarttab = true   -- Use tab spaces when inserting or deleting white spaces.
+vim.opt.expandtab = true  -- Use spaces instead of tabs.
+vim.opt.shiftround = true -- Rounds white spaces to `shiftwidth` when using < and >.
 
 
 ---- Search
@@ -31,6 +31,11 @@ vim.opt.backup = false
 vim.opt.writebackup = false
 vim.opt.swapfile = false
 
+---- Command
+vim.opt.sh = 'nu'
+vim.opt.shellcmdflag = '-c'
+vim.opt.shellquote = ""
+vim.opt.shellxquote = ""
 
 ---- Misc.
 vim.opt.mouse = "a"                 -- Enable mouse support.
@@ -45,10 +50,26 @@ vim.opt.scrolloff = 3               -- Keep space scrolling
 
 vim.opt.completeopt = { "menu", "menuone", "noinsert", "fuzzy", "popup" }
 
-vim.opt.grepprg = "rg --vimgrep --smart-case --follow" -- Use ripgrep for :grep 
+vim.opt.grepprg = "rg --vimgrep --smart-case --follow" -- Use ripgrep for :grep
 
-vim.opt.syntax = "enable" -- Syntax activation
-vim.opt.autoindent = true -- Auto indent
-vim.opt.encoding = "utf-8" -- Encoding UTF-8
+vim.opt.syntax = "enable"                              -- Syntax activation
+vim.opt.autoindent = true                              -- Auto indent
+vim.opt.encoding = "utf-8"                             -- Encoding UTF-8
 
-vim.g.have_nerd_font = true -- global variable to be used by different bits to know whether nerd fonts can be used
+vim.g.have_nerd_font = true                            -- global variable to be used by different bits to know whether nerd fonts can be used
+
+-- Diagnostics UI config
+vim.diagnostic.config {
+  severity_sort = true,
+  underline = { severity = vim.diagnostic.severity.ERROR },
+  float = { source = true },
+  virtual_text = { source = false, spacing = 2 },
+  signs = vim.g.have_nerd_font and {
+    text = {
+      [vim.diagnostic.severity.ERROR] = '󰅚',
+      [vim.diagnostic.severity.WARN]  = '󰀪',
+      [vim.diagnostic.severity.INFO]  = '󰋽',
+      [vim.diagnostic.severity.HINT]  = '󰌶',
+    },
+  } or {},
+}
