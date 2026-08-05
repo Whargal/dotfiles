@@ -1,16 +1,16 @@
-vim.pack.add({
-    "https://github.com/neovim/nvim-lspconfig",
-    "https://github.com/mason-org/mason.nvim",
-    "https://github.com/mason-org/mason-lspconfig.nvim",
-    "https://github.com/folke/lazydev.nvim",
-})
-
 local lsp_ready = false
 
 local function setup_lsp()
   if lsp_ready then
     return
   end
+
+  vim.pack.add({
+    "https://github.com/neovim/nvim-lspconfig",
+    "https://github.com/mason-org/mason.nvim",
+    "https://github.com/mason-org/mason-lspconfig.nvim",
+    "https://github.com/folke/lazydev.nvim",
+  })
 
   require("mason").setup({
       registries = {

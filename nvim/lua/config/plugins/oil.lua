@@ -1,5 +1,3 @@
-vim.pack.add({"https://github.com/stevearc/oil.nvim" })
-
 local oil_ready = false
 
 local function ensure_oil()
@@ -7,8 +5,9 @@ local function ensure_oil()
       return
    end
 
+   vim.pack.add({ "https://github.com/stevearc/oil.nvim" })
    require("oil").setup({
-      colums = { "icons" },
+      columns = { "icons" },
    })
    oil_ready = true
 end

@@ -1,14 +1,14 @@
-vim.pack.add({
-    { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
-    "https://github.com/rafamadriz/friendly-snippets",
-})
-
 local blink_ready = false
 
 local function setup_blink()
     if blink_ready then
         return
     end
+
+    vim.pack.add({
+        { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
+        "https://github.com/rafamadriz/friendly-snippets",
+    })
 
     require("blink.cmp").setup({
         keymap = {

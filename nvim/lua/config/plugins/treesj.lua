@@ -1,4 +1,3 @@
-vim.pack.add({ "https://github.com/Wansmer/treesj" })
 local treesj_ready = false
 
 local function ensure_treesj()
@@ -6,6 +5,7 @@ local function ensure_treesj()
     return require('treesj')
   end
 
+  vim.pack.add({ "https://github.com/Wansmer/treesj" })
   local treesj = require('treesj')
   treesj.setup({ use_default_keymap = true })
   treesj_ready = true

@@ -1,4 +1,3 @@
-vim.pack.add({ "https://github.com/nvim-mini/mini.pick" })
 local win_config = function()
   local height = math.floor(0.618 * vim.o.lines)
   local width = math.floor(0.618 * vim.o.columns)
@@ -18,6 +17,7 @@ local function ensure_mini_pick()
     return require("mini.pick")
   end
 
+  vim.pack.add({ "https://github.com/nvim-mini/mini.pick" })
   require("mini.pick").setup({ window = { config = win_config } })
   mini_pick_ready = true
   return require("mini.pick")
