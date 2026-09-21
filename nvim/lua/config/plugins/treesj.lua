@@ -7,7 +7,10 @@ local function ensure_treesj()
 
   vim.pack.add({ "https://github.com/Wansmer/treesj" })
   local treesj = require('treesj')
-  treesj.setup({ use_default_keymap = true })
+  treesj.setup({
+    use_default_keymap = true,
+    max_join_length = 9999,
+  })
   treesj_ready = true
   return treesj
 end

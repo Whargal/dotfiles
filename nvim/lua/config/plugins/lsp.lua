@@ -13,10 +13,10 @@ local function setup_lsp()
   })
 
   require("mason").setup({
-      registries = {
-          "github:mason-org/mason-registry",
-          "github:Crashdummyy/mason-registry",
-      },
+    registries = {
+      "github:mason-org/mason-registry",
+      "github:Crashdummyy/mason-registry",
+    },
   })
   require("mason-lspconfig").setup({
     automatic_enable = true, -- auto vim.lsp.enable()'s them once installed
@@ -41,6 +41,11 @@ local function setup_lsp()
   -- All the highlighting is handled with tree sitter
   vim.lsp.document_color.enable(false)
   lsp_ready = true
+
+  -- Keymaps
+
+  vim.keymap.set({ "n", "v" }, "<leader>qf", vim.lsp.buf.code_action, { desc = "Code Action" })
+  vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr })
 end
 
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {

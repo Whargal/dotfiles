@@ -185,3 +185,10 @@ New-Item -ItemType SymbolicLink -Path $NushellConfigTarget -Target $NushellConfi
 Write-Host "Linked $NushellConfigTarget -> $NushellConfigSource" -ForegroundColor Green
 
 Write-Step "Done!"
+
+
+# ---------------------------------------------------------------------------
+# 4. Misc 
+# ---------------------------------------------------------------------------
+
+git config --global core.editor "nvim"
