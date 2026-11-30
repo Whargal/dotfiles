@@ -8,6 +8,7 @@ local function setup_gitsigns()
   vim.pack.add({ "https://github.com/lewis6991/gitsigns.nvim" })
   require("gitsigns").setup()
   gitsigns_ready = true
+  vim.keymap.set({'n', 'v'}, '<leader>gb', '<Cmd>Gitsigns toggle_current_line_blame<CR>')
 end
 
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {

@@ -1,5 +1,4 @@
 ---- Commands
-vim.cmd.colorscheme "catppuccin-nvim"
 
 
 ---- Auto commands
@@ -16,4 +15,3 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
     vim.cmd("silent loadview") -- Restore view when entering a text buffer
   end,
 })
-
