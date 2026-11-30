@@ -4,7 +4,7 @@ vim.keymap.set("n", "<leader>w", ":w<CR>")                                -- Sav
 vim.keymap.set("n", "<esc><esc>", ":noh<return><esc>", { silent = true }) -- Clear search highlights with Esc+Esc
 vim.keymap.set("i", "jj", "<Esc>", { silent = true })                     -- Exit insert mode with jj
 vim.keymap.set("n", "<leader>r", ":restart<CR>")                          -- Restart
-
+vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "leave terminal focus" })
 
 -- Buffer navigation
 vim.keymap.set("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })

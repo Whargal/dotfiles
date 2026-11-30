@@ -37,6 +37,11 @@ vim.opt.shellcmdflag = '-c'
 vim.opt.shellquote = ""
 vim.opt.shellxquote = ""
 
+---- Undo history
+vim.opt.undofile = true
+vim.opt.undodir = vim.fn.stdpath("state") .. "/undo" -- keep undo files out of your project
+vim.opt.undolevels = 10000                           -- more undo steps
+
 ---- Misc.
 vim.opt.mouse = "a"                 -- Enable mouse support.
 vim.opt.clipboard:append("unnamed") -- Use system clipboard.

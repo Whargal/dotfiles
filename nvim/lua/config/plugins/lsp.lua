@@ -46,6 +46,7 @@ local function setup_lsp()
 
   vim.keymap.set({ "n", "v" }, "<leader>qf", vim.lsp.buf.code_action, { desc = "Code Action" })
   vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr })
+  vim.keymap.set({ "n", "v" }, "<leader>od", vim.diagnostic.open_float, { desc = "Open diagnostic in float" })
 end
 
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
