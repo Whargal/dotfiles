@@ -61,3 +61,7 @@ $env.NU_PLUGIN_DIRS = [
 # To add entries to PATH (on Windows you might use Path), you can use the following pattern:
 # $env.PATH = ($env.PATH | split row (char esep) | prepend '/some/path')
 $env.EDITOR = "nvim"
+
+$env.HTTPS_PROXY = $env.MATMUT_HTTPS_PROXY
+$env.HTTP_PROXY = $env.MATMUT_HTTP_PROXY
+$env.NO_PROXY = $env.MATMUT_NO_PROXY
