@@ -1,3 +1,7 @@
+vim.pack.add({ { src = "https://github.com/CoreyKaylor/diffbandit.nvim" } })
+
+require("diffbandit").setup({})
+
 local gitsigns_ready = false
 
 local function setup_gitsigns()
@@ -5,10 +9,16 @@ local function setup_gitsigns()
     return
   end
 
-  vim.pack.add({ "https://github.com/lewis6991/gitsigns.nvim" })
-  require("gitsigns").setup()
+  vim.pack.add({
+    { src = "https://github.com/lewis6991/gitsigns.nvim" },
+  })
+
+  require("gitsigns").setup({
+    current_line_blame = true,
+  })
+
   gitsigns_ready = true
-  vim.keymap.set({'n', 'v'}, '<leader>gb', '<Cmd>Gitsigns toggle_current_line_blame<CR>')
+  vim.keymap.set({ 'n', 'v' }, '<leader>gb', '<Cmd>Gitsigns toggle_current_line_blame<CR>')
 end
 
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {

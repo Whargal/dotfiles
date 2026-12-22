@@ -43,6 +43,25 @@ vim.opt.undodir = vim.fn.stdpath("state") .. "/undo" -- keep undo files out of y
 vim.opt.undolevels = 10000                           -- more undo steps
 
 ---- Misc.
+-- Avoid slow PATH searches for unrelated clipboard tools on Windows.
+-- The Windows Neovim distribution includes win32yank beside nvim.exe.
+if vim.fn.has("win32") == 1 then
+  local win32yank = vim.fs.joinpath(vim.fs.dirname(vim.v.progpath), "win32yank.exe")
+  if vim.uv.fs_stat(win32yank) then
+    vim.g.clipboard = {
+      name = "win32yank",
+      copy = {
+        ["+"] = { win32yank, "-i", "--crlf" },
+        ["*"] = { win32yank, "-i", "--crlf" },
+      },
+      paste = {
+        ["+"] = { win32yank, "-o", "--lf" },
+        ["*"] = { win32yank, "-o", "--lf" },
+      },
+      cache_enabled = 1,
+    }
+  end
+end
 vim.opt.mouse = "a"                 -- Enable mouse support.
 vim.opt.clipboard:append("unnamed") -- Use system clipboard.
 vim.opt.hidden = true               -- Hide buffers instead of closing them when leaving them.

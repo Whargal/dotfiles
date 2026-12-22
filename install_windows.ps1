@@ -78,6 +78,63 @@ function Write-Step($msg) {
     Write-Host "`n==> $msg" -ForegroundColor Cyan
 }
 
+function Set-InstructionSymlink($LinkPath, $TargetPath) {
+    if (-not (Test-Path -LiteralPath $TargetPath -PathType Leaf)) {
+        Write-Host "Instruction source not found: $TargetPath" -ForegroundColor Red
+        exit 1
+    }
+
+    $targetFullPath = [System.IO.Path]::GetFullPath($TargetPath)
+    $parent = Split-Path -Parent $LinkPath
+    if (-not (Test-Path -LiteralPath $parent)) {
+        New-Item -ItemType Directory -Path $parent -Force | Out-Null
+    }
+
+    $existing = Get-Item -LiteralPath $LinkPath -Force -ErrorAction SilentlyContinue
+    if ($null -ne $existing -and $existing.LinkType -eq "SymbolicLink") {
+        $linkTarget = [string]$existing.Target
+        if ($linkTarget -and -not [System.IO.Path]::IsPathRooted($linkTarget)) {
+            $linkTarget = Join-Path (Split-Path -Parent $LinkPath) $linkTarget
+        }
+        if ($linkTarget -and [string]::Equals([System.IO.Path]::GetFullPath($linkTarget), $targetFullPath, [StringComparison]::OrdinalIgnoreCase)) {
+            Write-Host "Already linked $LinkPath -> $targetFullPath" -ForegroundColor Green
+            return
+        }
+    }
+
+    $timestamp = Get-Date -Format "yyyyMMdd-HHmmssfff"
+    $stagingPath = "$LinkPath.link-$timestamp"
+    try {
+        New-Item -ItemType SymbolicLink -Path $stagingPath -Target $targetFullPath -ErrorAction Stop | Out-Null
+    } catch {
+        Write-Host "Could not create instruction symlink at $LinkPath. Enable Developer Mode or run as Administrator." -ForegroundColor Red
+        return
+    }
+
+    $backupPath = $null
+    try {
+        if ($null -ne $existing) {
+            $backupPath = "$LinkPath.bak-$timestamp"
+            $suffix = 1
+            while (Test-Path -LiteralPath $backupPath) {
+                $backupPath = "$LinkPath.bak-$timestamp-$suffix"
+                $suffix++
+            }
+            Move-Item -LiteralPath $LinkPath -Destination $backupPath -ErrorAction Stop
+            Write-Host "Backed up existing path to $backupPath" -ForegroundColor Yellow
+        }
+
+        Move-Item -LiteralPath $stagingPath -Destination $LinkPath -ErrorAction Stop
+        Write-Host "Linked $LinkPath -> $targetFullPath" -ForegroundColor Green
+    } catch {
+        if ($backupPath -and (Test-Path -LiteralPath $backupPath) -and -not (Test-Path -LiteralPath $LinkPath)) {
+            Move-Item -LiteralPath $backupPath -Destination $LinkPath -ErrorAction SilentlyContinue
+        }
+        Remove-Item -LiteralPath $stagingPath -Force -ErrorAction SilentlyContinue
+        throw
+    }
+}
+
 # ---------------------------------------------------------------------------
 # 0. Pre-flight check for symlink capability
 # ---------------------------------------------------------------------------
@@ -188,7 +245,21 @@ Write-Step "Done!"
 
 
 # ---------------------------------------------------------------------------
-# 4. Misc 
+# 4. Link shared agent instructions
+# ---------------------------------------------------------------------------
+
+Write-Step "Linking shared agent instructions"
+
+$AgentInstructionsSource = Join-Path $DotfilesDir "agents\AGENTS.md"
+$CopilotInstructionsTarget = Join-Path $HOME ".copilot\copilot-instructions.md"
+$OpenCodeInstructionsTarget = Join-Path $HOME ".config\opencode\AGENTS.md"
+
+Set-InstructionSymlink $CopilotInstructionsTarget $AgentInstructionsSource
+Set-InstructionSymlink $OpenCodeInstructionsTarget $AgentInstructionsSource
+
+
+# ---------------------------------------------------------------------------
+# 5. Misc 
 # ---------------------------------------------------------------------------
 
 git config --global core.editor "nvim"
